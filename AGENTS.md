@@ -2,7 +2,7 @@
 
 ## 專案背景
 
-- 這是彰師大地理系「地理資訊系統運用程式」W13 的監控 App 範例（W12 的即時頁＋W13 的歷史頁），使用者是正在學習 Python 與 GIS 程式設計的大學部學生。
+- 這是彰師大地理系「地理資訊系統運用程式」W14 的監控 App 範例（W12 的即時頁＋W14 的歷史頁），使用者是正在學習 Python 與 GIS 程式設計的大學部學生。
 - 用 [Solara](https://solara.dev/) 開發網頁 App，在 **GitHub Codespaces** 開發，部署到 Render（Docker，免費方案：0.1 CPU、512 MB 記憶體、閒置 15 分鐘休眠）。
 - 執行方式：`solara run app.py --no-open`，預設在 8765 埠。
 
@@ -25,7 +25,7 @@
 5. 呼叫 TDX 一律加 `Accept-Encoding: gzip` 與 `$select`。
 6. API 失敗時，畫面要顯示最後一次成功的資料，並清楚標示資料時間與失敗原因，不能讓使用者把舊資料當成即時資料。
 
-## DuckDB 規則（W13）
+## DuckDB 規則（W14）
 
 1. **DuckDB 固定 1.5.6**（`requirements.txt` 的 `duckdb==1.5.6`）。不要升級到 2.x：Python API 與空間函式的寫法不同。
 2. **使用者輸入的任何值（下拉選單、滑桿、文字框、網址參數）都用參數化查詢傳進 SQL**：`cur.execute("… WHERE 欄 = ?", [值])`。禁止用 f-string、`+`、`format()` 把使用者的值接進 SQL 字串。

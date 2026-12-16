@@ -1,4 +1,4 @@
-"""W13 範例：TDX YouBike 監控 App（臺中市），W12 的即時頁＋W13 新增的歷史頁。
+"""W14 範例：TDX YouBike 監控 App（臺中市），W12 的即時頁＋W14 新增的歷史頁。
 
 - 即時頁：資料怎麼來寫在 tdx.py（token 快取、全站共用的 10 分鐘快取、開發模式、失敗處理）。
 - 歷史頁：資料怎麼來寫在 history.py（DuckDB 查 data/history/ 的 Parquet 快照，參數化查詢）。
