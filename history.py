@@ -5,6 +5,7 @@
 - 不載入 spatial 擴充功能：「每個站在哪一區」已經在 W13 notebook 用 ST_Within 算好，
   存成 站點鄉鎮_縣市.parquet。App 只做查詢，空間運算留在 notebook。
 - 使用者選的值一律用 ? 傳進 SQL（參數化查詢），不接進 SQL 字串。
+- 建完表就關掉讀檔與連網：之後的查詢就算被 SQL 注入，也讀不到伺服器上的檔案。
 
 換縣市時，改下面的「縣市」，並把 data/history/ 換成自己縣市的檔案。
 """
@@ -31,6 +32,9 @@ FROM read_parquet('{快照檔}') k
 JOIN read_parquet('{站點鄉鎮檔}') n ON k.StationUID = n.StationUID
 WHERE k.ServiceStatus = 1                                        -- 只看正常營運的站
 """)
+# 表建好了，關掉讀檔與連網。之後的查詢就算被 SQL 注入，也讀不到伺服器上的檔案
+# （例如環境變數裡的 TDX 金鑰）。要讀新的檔案，寫在這一行之前。
+_con.execute("SET enable_external_access = false")
 
 
 def _查詢(sql, 參數=None):

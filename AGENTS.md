@@ -33,6 +33,7 @@
 4. App 裡不要 `INSTALL`／`LOAD` spatial 或其他擴充功能。需要空間運算時，在 notebook 算好、存成 Parquet 再放進 `data/history/`；真的需要時，先說明理由（擴充功能有數十 MB，Render 每次重啟都要重新下載）並取得我的同意。
 5. 切小時、切日之前先轉臺灣時間：`timezone('Asia/Taipei', 抓取時間)`。Render 的時鐘是 UTC。
 6. 歷史頁要標示資料的時間範圍、快照數，並寫明「不是即時資料、不會自動更新」。
+7. `history.py` 建完表就執行 `SET enable_external_access = false`（關掉讀檔與連網），**不要移除**。要讀的 Parquet 都寫在建表那一段；之後的查詢讀不到檔案。
 
 ## 程式撰寫規則
 

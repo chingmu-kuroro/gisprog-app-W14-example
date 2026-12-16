@@ -61,7 +61,7 @@ W13 notebook 算好的        │      │
 - **App 不載入 spatial 擴充功能：** 每個站在哪一區，在 W13 notebook 用 `ST_Within` 算一次就好，存成 `站點鄉鎮_Taichung.parquet`。spatial 擴充功能有數十 MB（本機 Windows 版 55 MB），而且是執行時才下載，Render 每次重啟、喚醒都要重新下載；App 只需要一般的 SQL。重的空間運算留在 notebook，App 只做查詢。
 - **時區：** Render 的時鐘是 UTC（和 Colab 一樣）。`history.py` 建表時用 `timezone('Asia/Taipei', 抓取時間)` 轉成臺灣時間，切小時才不會差 8 小時。
 - **同時有好幾個人使用：** 同一個 DuckDB 連線不能同時給好幾個使用者用，所以每次查詢開一個自己的 `cursor()`，查完就關。
-- **參數化查詢：** 所有使用者選的值（鄉鎮、站數）都用 `?` 傳。不要寫成 `f"… WHERE 鄉鎮市區 = '{鄉鎮}'"`：輸入 `西屯區' OR '1'='1` 就會撈出整張表（SQL 注入，W13 notebook Part H）。
+- **參數化查詢：** 所有使用者選的值（鄉鎮、站數）都用 `?` 傳。不要寫成 `f"… WHERE 鄉鎮市區 = '{鄉鎮}'"`：輸入 `西屯區' OR '1'='1` 就會撈出整張表（SQL 注入，W13 notebook Part H）。再多一層防護：`history.py` 建完表就執行 `SET enable_external_access = false`，關掉讀檔與連網；之後的查詢就算被注入，也讀不到伺服器上的檔案（例如環境變數裡的 TDX 金鑰）。要讀新的檔案，寫在建表那一段。
 - **交叉驗證：** 歷史頁的數字要和 W13 notebook 的「鄉鎮 × 小時」一樣。臺中市：29 區、116 格、站次合計 25,396；北屯區 7 點 0.224、8 點 0.202。
 - **套件：** leafmap 本來就會一起裝 `duckdb` 和 `plotly`，但沒有固定版本（duckdb 會裝到最新的 2.x）。`requirements.txt` 加上 `duckdb==1.5.6`、`plotly==5.24.1` 把版本固定。
 - **記憶體：** 2026-12-09 本機實測（Windows，3 個頁面同時開）約 240 MB，W12 的即時頁單獨約 216 MB；Render 免費方案上限 512 MB。
